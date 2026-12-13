@@ -167,6 +167,92 @@ const SETS: Set[] = [
             { h: "Gleipnir", t: "The fetter that held Fenrir, made from six impossible things: a cat’s footfall, a woman’s beard, a mountain’s roots, a bear’s sinews, a fish’s breath and a bird’s spittle.", seen: "Týr and Fenrir" },
             { h: "No horned helmets", t: "Viking-age helmets had no horns. The horns came from 19th-century stage costume, above all Carl Emil Doepler’s designs for Wagner’s Ring in 1876." },
         ],
+        live: true,
+    },
+    {
+        id: "mesopotamia",
+        name: "Mesopotamia",
+        native: "māt birīt nārim",
+        nativeLang: "akk",
+        path: "/mesopotamia",
+        base: GH + "mesopotamia-prints/main/",
+        accent: "#1E4C95",
+        intro: "Gilgamesh, Enki, Marduk and Enkidu, made as Assyrian and Babylonian reliefs.",
+        works: [
+            { slug: "meso-gilgamesh", title: "Gilgamesh with a Lion" },
+            { slug: "meso-enki", title: "Enki Enthroned" },
+            { slug: "meso-marduk", title: "Marduk and Tiamat" },
+            { slug: "meso-enkidu", title: "Enkidu at the Watering Hole" },
+        ],
+        symbols: [
+            { h: "Horned crown", t: "A cap ringed with pairs of horns marks a god. The more rows of horns, the higher the god’s rank." },
+            { h: "Two streams with fish", t: "The Tigris and Euphrates flowing from Enki’s shoulders: he is lord of the abzu, the sweet water beneath the earth that feeds every river and spring." },
+            { h: "Goat-fish", t: "Enki’s creature, half goat and half fish. Its image passed down through Babylonian astronomy to become Capricorn." },
+            { h: "Hero holding a lion", t: "The colossal figures at Khorsabad clutching a lion cub are often called Gilgamesh, though the identification is not certain. They show strength that tames the wild." },
+            { h: "Gazelles", t: "In the epic Enkidu grazed with the gazelles and drank at their watering place, until a hunter saw him and the city came to fetch him." },
+            { h: "Tiamat", t: "The salt sea and mother of monsters in the Babylonian creation epic, Enūma Eliš. Marduk splits her body in two to make the sky and the earth." },
+            { h: "Bow, net and four winds", t: "The weapons Marduk takes to face Tiamat in Enūma Eliš: he spreads the net, sends the winds into her mouth and shoots her with an arrow." },
+            { h: "Mušḫuššu", t: "The snake-dragon of Marduk, with a scaly body, lion’s forelegs and eagle’s hind legs, glazed in yellow on the blue walls of the Ishtar Gate." },
+            { h: "Curled beard", t: "Kings and gods are shown with long beards dressed in rows of tight curls, a sign of maturity, authority and divine favour." },
+        ],
+        live: false,
+    },
+    {
+        id: "japan",
+        name: "Japanese myths",
+        native: "日本神話",
+        nativeLang: "ja",
+        nativeFont: "'Noto Serif JP', serif",
+        path: "/japan",
+        base: GH + "japan-prints/main/",
+        accent: "#A8322A",
+        intro: "Susanoo, Izanagi, Yamato Takeru and Raijin, in the manner of woodblock prints and gold screens.",
+        works: [
+            { slug: "japan-susanoo", title: "Susanoo and the Eight-Headed Serpent" },
+            { slug: "japan-izanagi", title: "Izanagi on the Floating Bridge of Heaven" },
+            { slug: "japan-yamato-takeru", title: "Yamato Takeru in the Burning Field" },
+            { slug: "japan-raijin", title: "Raijin, God of Thunder" },
+        ],
+        symbols: [
+            { h: "Yamata no Orochi", t: "The serpent with eight heads and eight tails, so long it stretched over eight valleys and eight hills, which demanded a daughter every year." },
+            { h: "Eight vats of sake", t: "Susanoo set out eight vats of strong sake. Each head drank from one and fell asleep, and he cut the serpent to pieces." },
+            { h: "Kusanagi", t: "The sword Susanoo found in the serpent’s tail, first called Ame-no-Murakumo, later carried by Yamato Takeru. It is one of the three Imperial Regalia of Japan." },
+            { h: "Ame-no-Nuboko", t: "The jewelled spear of heaven. Brine dripping from its tip formed Onogoro, the first island, where Izanagi and Izanami came down to make the land." },
+            { h: "Magatama", t: "Curved, comma-shaped jewels worn since ancient times. A string of them, the Yasakani no Magatama, is another of the Imperial Regalia." },
+            { h: "Mizura", t: "Hair parted in the middle and looped at each ear: how ancient Japanese men wore it, and how painters show the gods and heroes of the Kojiki." },
+            { h: "Ring of drums", t: "Raijin beats the taiko drums that ring him, and their sound is the thunder." },
+            { h: "Tomoe", t: "The swirling comma design on the drums, linked with water and thunder, often painted on drums and roof tiles to guard against fire." },
+            { h: "Gold-leaf ground", t: "Rinpa artists such as Sōtatsu painted on screens covered with gold leaf, which glowed in dim rooms and turned the sky itself into light." },
+        ],
+        live: false,
+    },
+    {
+        id: "egypt",
+        name: "The gods of Egypt",
+        native: "nṯrw",
+        nativeLang: "egy",
+        nativeFont: "'Noto Serif', serif",
+        path: "/egypt",
+        base: GH + "egypt-prints/main/",
+        accent: "#0F6A66",
+        intro: "Osiris, Hapi, Ptah and Shu, made as tomb paintings, a temple relief and a papyrus.",
+        works: [
+            { slug: "egypt-osiris", title: "Osiris Enthroned" },
+            { slug: "egypt-hapi", title: "Hapi Bringing the Flood" },
+            { slug: "egypt-ptah", title: "Ptah in His Shrine" },
+            { slug: "egypt-shu", title: "Shu Holding Up the Sky" },
+        ],
+        symbols: [
+            { h: "Green skin", t: "Osiris is painted green or black: the colours of new plants and of the fertile Nile mud. He died and rose again, and makes the crops grow." },
+            { h: "Atef crown", t: "The tall white crown flanked by two ostrich plumes, worn by Osiris as king of the dead." },
+            { h: "Crook and flail", t: "The shepherd’s crook and the flail, held crossed on the chest by Osiris and by every pharaoh: the king as guide and provider of his people." },
+            { h: "Four Sons of Horus", t: "The four guardians of the dead person’s organs, whose heads topped the canopic jars. In the judgement scene they stand on a lotus before Osiris." },
+            { h: "Hapi’s heavy body", t: "Hapi is shown with a full belly and heavy chest, the plenty that the flood brought every summer to the fields of Egypt." },
+            { h: "Papyrus crown", t: "A clump of papyrus on Hapi’s head: the plant of the Nile marshes of Lower Egypt. In the south he wears the lotus instead." },
+            { h: "Was, ankh and djed", t: "Ptah’s staff joins three signs into one: the was-sceptre of power, the ankh of life and the djed pillar of stability." },
+            { h: "Creation by word", t: "In the theology of Memphis, Ptah made the world by thinking it in his heart and speaking it with his tongue." },
+            { h: "Nut, Shu and Geb", t: "Nut the sky arches over Geb the earth. Shu, the air, holds them apart so that there is room for life between them. His feather is the sign of his name." },
+        ],
         live: false,
     },
 ]
@@ -285,7 +371,7 @@ export default function IconographyGuide() {
         const l = document.createElement("link")
         l.id = id
         l.rel = "stylesheet"
-        l.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=GFS+Didot&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Tamil:wght@500&family=Noto+Serif+Malayalam:wght@500&family=Vazirmatn:wght@500&display=swap"
+        l.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=GFS+Didot&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Tamil:wght@500&family=Noto+Serif+Malayalam:wght@500&family=Vazirmatn:wght@500&family=Noto+Serif+JP:wght@500&family=Noto+Serif:wght@500&display=swap"
         document.head.appendChild(l)
     }, [])
     return (

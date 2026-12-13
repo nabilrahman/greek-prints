@@ -192,11 +192,29 @@ function useWidth() {
     return [ref, w] as const
 }
 
-const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+const KW: Record<string, string> = {
+    "The Sacred Heart": "fire flame burning love heart", "Cruciform halo": "light glow halo circle gold", "Crown of thorns": "thorns pain suffering king",
+    "The wound in the side": "spear blood wound", "The cross": "cross death sacrifice", "Darkened sky": "sky clouds dark storm light",
+    "The seamless robe": "clothes cloth robe garment", "The shroud": "cloth linen burial death", "Brass lamps": "lamp fire flame light oil",
+    "Crescent moon": "moon night time", "The Ganga in his hair": "river water hair", "Third eye": "eye fire anger insight",
+    "Blue throat": "poison blue neck", "Three lines of ash": "ash marks forehead stripes", "Cobra": "snake serpent neck",
+    "Trishula and damaru": "trident drum weapon sound music", "Nandi": "bull cow animal", "Tiger skin": "tiger animal skin",
+    "Thunderbolt": "lightning storm sky weapon", "Eagle": "bird animal sky", "Oak wreath": "tree leaves crown wreath",
+    "Trident": "sea water weapon spear", "Grapes and ivy": "wine vine plant leaves", "Thyrsus": "staff stick pine cone",
+    "Panther": "cat animal leopard", "Fennel stalk": "fire flame torch plant", "Himation": "clothes cloth robe cloak",
+    "Tiger-skin coat": "tiger animal armour clothes", "Ox-headed mace": "weapon bull club", "Rakhsh": "horse animal",
+    "Majnun’s animals": "animals deer lion gazelle love", "The letter": "love letter paper", "The walled garden": "garden paradise water trees",
+    "Nightingale and rose": "bird flower love", "Falcon and rose": "bird flower hunting", "The gilded margin": "gold border frame",
+    "Gungnir": "spear weapon staff", "Huginn and Muninn": "raven bird crow thought memory", "The lost eye": "eye wisdom",
+    "Mjölnir": "hammer lightning storm weapon", "Megingjörð": "belt strength", "Gjallarhorn": "horn sound music end of the world",
+    "Bifröst": "rainbow bridge", "Gleipnir": "chain rope wolf", "No horned helmets": "helmet horns viking",
+}
+const hay = (x: Sym, setName: string) => norm(`${x.h} ${x.t} ${x.seen || ""} ${setName} ${KW[x.h] || ""}`)
 
 function SetSection({ set, narrow, query }: { set: Set; narrow: boolean; query: string }) {
     const q = norm(query.trim())
-    const syms = q ? set.symbols.filter((s) => norm(`${s.h} ${s.t} ${s.seen || ""} ${set.name}`).includes(q)) : set.symbols
+    const syms = q ? set.symbols.filter((s) => hay(s, set.name).includes(q)) : set.symbols
     if (q && syms.length === 0) return null
     return (
         <section id={set.id} aria-labelledby={`${set.id}-h`} style={{ borderTop: `1px solid ${C.line}`, padding: narrow ? "40px 0 44px" : "64px 0 72px", scrollMarginTop: narrow ? 72 : 80 }}>
@@ -260,7 +278,7 @@ export default function IconographyGuide() {
     const sets = SETS.filter((s) => s.live)
     const total = sets.reduce((n, s) => n + s.symbols.length, 0)
     const q = norm(query.trim())
-    const matches = q ? sets.reduce((n, s) => n + s.symbols.filter((x) => norm(`${x.h} ${x.t} ${x.seen || ""} ${s.name}`).includes(q)).length, 0) : total
+    const matches = q ? sets.reduce((n, s) => n + s.symbols.filter((x) => hay(x, s.name).includes(q)).length, 0) : total
     React.useEffect(() => {
         const id = "ig-fonts"
         if (document.getElementById(id)) return

@@ -1,0 +1,329 @@
+import * as React from "react"
+import { addPropertyControls } from "framer"
+
+type Sym = { h: string; t: string; seen?: string }
+type Work = { slug: string; title: string }
+type Set = {
+    id: string
+    name: string
+    native?: string
+    nativeLang?: string
+    nativeFont?: string
+    rtl?: boolean
+    path: string
+    base: string
+    accent: string
+    intro: string
+    works: Work[]
+    symbols: Sym[]
+    live: boolean
+}
+
+const GH = "https://raw.githubusercontent.com/nabilrahman/"
+const SANS = "'Atkinson Hyperlegible', system-ui, sans-serif"
+const SERIF = "'Cormorant Garamond', Georgia, serif"
+
+const SETS: Set[] = [
+    {
+        id: "christ",
+        name: "Christ",
+        native: "ഈശോ · இயேசு",
+        nativeLang: "ml",
+        nativeFont: "'Noto Serif Malayalam', 'Noto Serif Tamil', serif",
+        path: "/jesus",
+        base: GH + "jesus-prints/main/",
+        accent: "#9E2B21",
+        intro: "Devotional images of Christ for South Asian homes, painted with a South Asian face.",
+        works: [
+            { slug: "sacred-heart", title: "The Sacred Heart" },
+            { slug: "crucifixion", title: "The Crucifixion" },
+            { slug: "robed-cross", title: "The Robed Christ" },
+            { slug: "crucifixion-shroud", title: "The Crucifixion, with Shroud" },
+        ],
+        symbols: [
+            { h: "The Sacred Heart", t: "A heart in flames, ringed with thorns and topped with a cross: love that burns and suffers. The devotion spread from the visions of Margaret Mary Alacoque in 17th-century France.", seen: "The Sacred Heart" },
+            { h: "Cruciform halo", t: "A halo with a cross set inside it. In Christian art it is kept for Christ alone; saints get a plain ring of light.", seen: "The Sacred Heart" },
+            { h: "Crown of thorns", t: "Plaited by the soldiers and pressed on his head in mockery of a king (Mark 15:17). Around the Sacred Heart it stands for suffering taken on willingly." },
+            { h: "The wound in the side", t: "Made by a soldier’s spear after his death, from which blood and water flowed (John 19:34). Painters show it as a small gash below the ribs." },
+            { h: "The cross", t: "The Roman instrument of execution, turned by Christians into the sign of sacrifice and of victory over death." },
+            { h: "Darkened sky", t: "The Gospels say darkness covered the land from noon until three in the afternoon as he died (Mark 15:33). Painters break the clouds to let a little light through.", seen: "The Crucifixion" },
+            { h: "The seamless robe", t: "His tunic was woven in one piece without a seam, so the soldiers cast lots for it rather than tear it (John 19:23–24).", seen: "The Robed Christ" },
+            { h: "The shroud", t: "The clean linen cloth in which Joseph of Arimathea wrapped the body for burial (Mark 15:46).", seen: "The Crucifixion, with Shroud" },
+            { h: "Brass lamps", t: "In Kerala the tall brass oil lamp, lit at dusk, stands before sacred images in Christian as well as Hindu homes.", seen: "The Sacred Heart" },
+        ],
+        live: true,
+    },
+    {
+        id: "shiva",
+        name: "Shiva",
+        native: "शिव · சிவன்",
+        nativeLang: "hi",
+        nativeFont: "'Noto Serif Devanagari', 'Noto Serif Tamil', serif",
+        path: "/shiva",
+        base: GH + "shiva-prints/main/",
+        accent: "#2F5C92",
+        intro: "Devotional images of Shiva that keep every traditional sign: the moon, the river, the third eye, the blue throat.",
+        works: [
+            { slug: "shiva-mahayogi", title: "Mahayogi" },
+            { slug: "shiva-nataraja", title: "Nataraja" },
+            { slug: "shiva-ganga", title: "The Descent of the Ganga" },
+            { slug: "shiva-portrait", title: "Shiva, Blessing" },
+        ],
+        symbols: [
+            { h: "Crescent moon", t: "Worn in the hair as Chandrashekhara. It marks Shiva as master of time, the moon’s waxing and waning." },
+            { h: "The Ganga in his hair", t: "When the heavenly river fell to earth, Shiva caught her in his matted locks to break her force (Gangadhara).", seen: "The Descent of the Ganga" },
+            { h: "Third eye", t: "The eye of insight between the brows. Opened in anger, it burned Kama, the god of desire, to ash." },
+            { h: "Blue throat", t: "Neelakantha: he drank the poison that rose from the churning of the ocean and held it in his throat to save the world." },
+            { h: "Three lines of ash", t: "Tripundra, the vibhuti marks worn by devotees of Shiva, recalling the ash that everything returns to." },
+            { h: "Cobra", t: "Coiled at his neck: fear and death worn as an ornament, mastered rather than avoided." },
+            { h: "Trishula and damaru", t: "The trident of creation, preservation and dissolution, and the small drum whose beat is said to have given rise to sound and the Sanskrit letters." },
+            { h: "Nandi", t: "The bull who carries Shiva and sits facing his shrine in every Shiva temple, the model of a devotee’s attention." },
+            { h: "Tiger skin", t: "Worn or sat upon: the ascetic who has overcome the wild force of desire and pride.", seen: "Mahayogi" },
+        ],
+        live: true,
+    },
+    {
+        id: "greek",
+        name: "The Greek gods",
+        native: "οἱ θεοὶ τοῦ Ὀλύμπου",
+        nativeLang: "el",
+        nativeFont: "'GFS Didot', 'Noto Serif', serif",
+        path: "/greek",
+        base: GH + "greek-prints/main/",
+        accent: "#9E4027",
+        intro: "The Olympians and a Titan, painted in the manner of the 19th-century academies.",
+        works: [
+            { slug: "greek-zeus", title: "Zeus on Olympus" },
+            { slug: "greek-poseidon", title: "Poseidon" },
+            { slug: "greek-dionysus", title: "Dionysus in the Vineyard" },
+            { slug: "greek-prometheus", title: "Prometheus Bringing Fire" },
+        ],
+        symbols: [
+            { h: "Thunderbolt", t: "Forged for Zeus by the Cyclopes. It marks him as master of the sky and the final judge among gods and people.", seen: "Zeus on Olympus" },
+            { h: "Eagle", t: "The bird of Zeus, which flies highest and carries his will. Its place at his feet shows his rule over the sky.", seen: "Zeus on Olympus" },
+            { h: "Oak wreath", t: "The oak was sacred to Zeus; at Dodona, his oldest oracle, priests read his answers in the rustling of its leaves.", seen: "Zeus on Olympus" },
+            { h: "Trident", t: "The three-pronged spear of Poseidon. With it he stirs storms, calms the sea and splits rock to make springs.", seen: "Poseidon" },
+            { h: "Grapes and ivy", t: "Dionysus gave wine to people. The ivy stays green all winter, and both stand for life that keeps returning.", seen: "Dionysus in the Vineyard" },
+            { h: "Thyrsus", t: "A fennel staff topped with a pine cone and wound with ivy, carried by Dionysus and his followers in procession.", seen: "Dionysus in the Vineyard" },
+            { h: "Panther", t: "The wild animal that walks tame beside Dionysus: the untamed made gentle, and the god’s journeys from the East.", seen: "Dionysus in the Vineyard" },
+            { h: "Fennel stalk", t: "Prometheus hid fire inside a hollow stalk of giant fennel, where an ember can smoulder unseen, and carried it from the gods to us.", seen: "Prometheus Bringing Fire" },
+            { h: "Himation", t: "The draped wool mantle of ancient Greece, worn over one shoulder or around the hips. Academic painters used it to clothe the gods." },
+        ],
+        live: true,
+    },
+    {
+        id: "miniatures",
+        name: "Persian & Mughal miniatures",
+        native: "نگارگری",
+        nativeLang: "fa",
+        nativeFont: "'Vazirmatn', 'Noto Naskh Arabic', sans-serif",
+        rtl: true,
+        path: "/miniatures",
+        base: GH + "miniature-prints/main/",
+        accent: "#7A5A14",
+        intro: "Heroes and lovers from Persian epic and poetry, and a portrait from the Mughal court.",
+        works: [
+            { slug: "miniature-rustam", title: "Rustam and Rakhsh" },
+            { slug: "miniature-majnun", title: "Majnun in the Wilderness" },
+            { slug: "miniature-poet", title: "The Poet in the Garden" },
+            { slug: "miniature-falconer", title: "Nobleman with a Falcon" },
+        ],
+        symbols: [
+            { h: "Tiger-skin coat", t: "Rustam’s babr-e bayan, a coat no weapon could pierce. In the miniatures it makes him recognisable at a glance.", seen: "Rustam and Rakhsh" },
+            { h: "Ox-headed mace", t: "The gurz-e gavsar, a mace topped with a bull’s head. In the Shahnameh it was first forged for the hero-king Fereydun, and painters put it in Rustam’s hand.", seen: "Rustam and Rakhsh" },
+            { h: "Rakhsh", t: "Rustam’s horse, the only one strong enough to carry him, who fought beside him and once saved him from a lion while he slept.", seen: "Rustam and Rakhsh" },
+            { h: "Majnun’s animals", t: "In Nizami’s poem the wild creatures of the desert sense his gentleness and keep him company. Painters loved showing them at peace together.", seen: "Majnun in the Wilderness" },
+            { h: "The letter", t: "Separated from Layla, Majnun lives on her words. A letter pressed to the chest is how painters show a love that survives distance.", seen: "Majnun in the Wilderness" },
+            { h: "The walled garden", t: "The Persian pairidaeza, an enclosed garden, gave us the word paradise. Its water channels and trees are an image of the garden to come.", seen: "The Poet in the Garden" },
+            { h: "Nightingale and rose", t: "The bulbul sings all night to the rose that ignores it: in Persian poetry, the lover and the beloved, or the soul and what it longs for.", seen: "The Poet in the Garden" },
+            { h: "Falcon and rose", t: "Mughal portraits pair the hunting falcon, sign of rank and discipline, with a flower held lightly, sign of taste and refinement.", seen: "Nobleman with a Falcon" },
+            { h: "The gilded margin", t: "Pages were mounted in wide decorated borders (hashiya) for royal albums, with gold plants and animals painted around the picture." },
+        ],
+        live: true,
+    },
+    {
+        id: "norse",
+        name: "The Norse gods",
+        native: "Æsir",
+        nativeLang: "non",
+        path: "/norse",
+        base: GH + "norse-prints/main/",
+        accent: "#9A4522",
+        intro: "The gods of the Eddas, painted in the manner of the 19th-century Scandinavian national-romantics.",
+        works: [
+            { slug: "norse-odin", title: "Odin the Wanderer" },
+            { slug: "norse-thor", title: "Thor in the Storm" },
+            { slug: "norse-heimdall", title: "Heimdall at Bifröst" },
+            { slug: "norse-tyr", title: "Týr and Fenrir" },
+        ],
+        symbols: [
+            { h: "Gungnir", t: "Odin’s spear, made by dwarves. It never misses its mark, and oaths were sworn on its point.", seen: "Odin the Wanderer" },
+            { h: "Huginn and Muninn", t: "Thought and Memory: two ravens who fly over the world each day and return to tell Odin what they have seen.", seen: "Odin the Wanderer" },
+            { h: "The lost eye", t: "Odin gave one eye to drink from Mímir’s well of wisdom. Painters show him one-eyed, often under a broad hat.", seen: "Odin the Wanderer" },
+            { h: "Mjölnir", t: "Thor’s short-handled hammer, which returns to his hand after it is thrown. Its thunder protects gods and people from the giants.", seen: "Thor in the Storm" },
+            { h: "Megingjörð", t: "The belt of strength that doubles Thor’s power; with his iron gloves it lets him wield the hammer.", seen: "Thor in the Storm" },
+            { h: "Gjallarhorn", t: "Heimdall’s horn. Its blast, heard in every world, will announce Ragnarök, the last battle.", seen: "Heimdall at Bifröst" },
+            { h: "Bifröst", t: "The burning rainbow bridge between the world of people and Asgard, which Heimdall guards day and night.", seen: "Heimdall at Bifröst" },
+            { h: "Gleipnir", t: "The fetter that held Fenrir, made from six impossible things: a cat’s footfall, a woman’s beard, a mountain’s roots, a bear’s sinews, a fish’s breath and a bird’s spittle.", seen: "Týr and Fenrir" },
+            { h: "No horned helmets", t: "Viking-age helmets had no horns. The horns came from 19th-century stage costume, above all Carl Emil Doepler’s designs for Wagner’s Ring in 1876." },
+        ],
+        live: false,
+    },
+]
+
+// Ivory reference-page ground; each tradition keeps its own accent from its page
+const C = {
+    bg: "#F6F2EA",
+    surface: "#EEE8DC",
+    line: "rgba(29,27,24,0.13)",
+    text: "#1D1B18",
+    muted: "#5E5950",
+}
+
+function useWidth() {
+    const ref = React.useRef<HTMLDivElement>(null)
+    const [w, setW] = React.useState(1200)
+    React.useLayoutEffect(() => {
+        if (!ref.current) return
+        const ro = new ResizeObserver((e) => setW(e[0].contentRect.width))
+        ro.observe(ref.current)
+        return () => ro.disconnect()
+    }, [])
+    return [ref, w] as const
+}
+
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+
+function SetSection({ set, narrow, query }: { set: Set; narrow: boolean; query: string }) {
+    const q = norm(query.trim())
+    const syms = q ? set.symbols.filter((s) => norm(`${s.h} ${s.t} ${s.seen || ""} ${set.name}`).includes(q)) : set.symbols
+    if (q && syms.length === 0) return null
+    return (
+        <section id={set.id} aria-labelledby={`${set.id}-h`} style={{ borderTop: `1px solid ${C.line}`, padding: narrow ? "40px 0 44px" : "64px 0 72px", scrollMarginTop: narrow ? 72 : 80 }}>
+            <div style={{ display: "grid", gridTemplateColumns: narrow ? "1fr" : "minmax(0, 4fr) minmax(0, 7fr)", gap: narrow ? 20 : 48, alignItems: "start" }}>
+                <div style={{ position: narrow ? "static" : "sticky", top: 96 }}>
+                    <div style={{ width: 28, height: 3, background: set.accent, marginBottom: 16 }} />
+                    <h2 id={`${set.id}-h`} style={{ margin: 0, font: `500 ${narrow ? 32 : 40}px/1.05 ${SERIF}`, color: C.text }}>
+                        {set.name}
+                    </h2>
+                    {set.native && (
+                        <div lang={set.nativeLang} dir={set.rtl ? "rtl" : undefined} style={{ marginTop: 6, font: `500 ${narrow ? 18 : 20}px/1.5 ${set.nativeFont || SERIF}`, color: set.accent, textAlign: "left", fontStyle: set.nativeFont ? "normal" : "italic" }}>
+                            {set.native}
+                        </div>
+                    )}
+                    <p style={{ margin: "10px 0 18px", font: `400 15px/1.55 ${SANS}`, color: C.muted, maxWidth: 380 }}>{set.intro}</p>
+                    <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 8, maxWidth: narrow ? 360 : 380 }}>
+                        {set.works.map((w) => (
+                            <li key={w.slug}>
+                                <a href={`${set.path}#w-${w.slug}`} title={w.title} style={{ display: "block", borderRadius: 2, overflow: "hidden", background: C.surface, aspectRatio: "3 / 4", outlineOffset: 2 }}>
+                                    {set.live ? (
+                                        <img src={`${set.base}${w.slug}-phone-1080x1440.jpg`} alt={w.title} loading="lazy" decoding="async" width={270} height={360} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
+                                    ) : null}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    <a href={set.path} style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 16, minHeight: 44, font: `700 15px/1 ${SANS}`, color: set.accent, textDecoration: "none" }}>
+                        See the paintings and download
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </div>
+                <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: narrow ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: narrow ? 0 : "0 36px" }}>
+                    {syms.map((s) => (
+                        <li key={s.h} style={{ padding: "18px 0", borderTop: `1px solid ${C.line}` }}>
+                            <h3 style={{ margin: "0 0 6px", font: `700 17px/1.35 ${SANS}`, color: C.text }}>{s.h}</h3>
+                            <p style={{ margin: 0, font: `400 15px/1.6 ${SANS}`, color: C.muted }}>{s.t}</p>
+                            {s.seen && (
+                                <div style={{ marginTop: 8, font: `500 13px/1.3 ${SANS}`, color: set.accent }}>
+                                    Seen in: {s.seen}
+                                </div>
+                            )}
+                        </li>
+                    ))}
+                </ol>
+            </div>
+        </section>
+    )
+}
+
+/**
+ * @framerSupportedLayoutWidth fixed
+ * @framerSupportedLayoutHeight auto
+ */
+export default function IconographyGuide() {
+    const [ref, width] = useWidth()
+    const narrow = width < 760
+    const pad = narrow ? 20 : 48
+    const [query, setQuery] = React.useState("")
+    const sets = SETS.filter((s) => s.live)
+    const total = sets.reduce((n, s) => n + s.symbols.length, 0)
+    const q = norm(query.trim())
+    const matches = q ? sets.reduce((n, s) => n + s.symbols.filter((x) => norm(`${x.h} ${x.t} ${x.seen || ""} ${s.name}`).includes(q)).length, 0) : total
+    React.useEffect(() => {
+        const id = "ig-fonts"
+        if (document.getElementById(id)) return
+        const l = document.createElement("link")
+        l.id = id
+        l.rel = "stylesheet"
+        l.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=GFS+Didot&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Tamil:wght@500&family=Noto+Serif+Malayalam:wght@500&family=Vazirmatn:wght@500&display=swap"
+        document.head.appendChild(l)
+    }, [])
+    return (
+        <div ref={ref} style={{ width: "100%", background: C.bg, color: C.text, overflowX: "clip" }}>
+            <main style={{ maxWidth: 1180, margin: "0 auto", padding: `0 ${pad}px` }}>
+                <header style={{ padding: narrow ? "28px 0 32px" : "40px 0 48px" }}>
+                    <a href="/" style={{ font: `500 14px/1 ${SANS}`, color: C.muted, textDecoration: "none", letterSpacing: "0.04em" }}>
+                        Nabil Rahman
+                    </a>
+                    <h1 style={{ margin: narrow ? "48px 0 16px" : "88px 0 20px", maxWidth: 980, font: `500 ${narrow ? 44 : 72}px/0.98 ${SERIF}`, letterSpacing: "-0.01em" }}>
+                        Reading the images: <em style={{ fontStyle: "italic" }}>every symbol in one place</em>
+                    </h1>
+                    <p style={{ margin: 0, maxWidth: 600, font: `400 ${narrow ? 17 : 19}px/1.55 ${SANS}`, color: C.muted }}>
+                        A guide to the signs in my free paintings, from the Sacred Heart to Odin’s ravens: what each object, animal and colour means, and which painting it appears in. {total} symbols across {sets.length} traditions.
+                    </p>
+                </header>
+                <div style={{ position: "sticky", top: 0, zIndex: 5, background: C.bg, padding: narrow ? "10px 0 12px" : "14px 0 16px", borderBottom: `1px solid ${C.line}`, display: "flex", flexDirection: narrow ? "column" : "row", gap: narrow ? 10 : 20, alignItems: narrow ? "stretch" : "center" }}>
+                    <label style={{ position: "relative", flex: narrow ? "none" : "0 0 300px" }}>
+                        <span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Search the symbols</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={C.muted} strokeWidth="2" strokeLinecap="round" aria-hidden style={{ position: "absolute", left: 14, top: 13 }}>
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M20 20l-3.5-3.5" />
+                        </svg>
+                        <input
+                            type="search"
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            placeholder="Search: snake, fire, moon…"
+                            style={{ width: "100%", boxSizing: "border-box", height: 44, padding: "0 14px 0 42px", borderRadius: 999, border: `1px solid rgba(29,27,24,0.28)`, background: "#FBF9F4", color: C.text, font: `400 16px/1 ${SANS}`, outlineOffset: 2 }}
+                        />
+                    </label>
+                    <nav aria-label="Traditions" style={{ display: "flex", gap: 8, overflowX: "auto", scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}>
+                        {sets.map((s) => (
+                            <a key={s.id} href={`#${s.id}`} style={{ flex: "0 0 auto", display: "inline-flex", alignItems: "center", gap: 8, minHeight: 40, padding: "0 14px", borderRadius: 999, border: `1px solid ${C.line}`, background: "#FBF9F4", color: C.text, textDecoration: "none", font: `500 14px/1 ${SANS}`, whiteSpace: "nowrap" }}>
+                                <span aria-hidden style={{ width: 8, height: 8, borderRadius: 999, background: s.accent }} />
+                                {s.name}
+                            </a>
+                        ))}
+                    </nav>
+                </div>
+                {q && (
+                    <p role="status" style={{ margin: "20px 0 0", font: `400 15px/1.5 ${SANS}`, color: C.muted }}>
+                        {matches === 0 ? `No symbols match “${query}”.` : `${matches} symbol${matches === 1 ? "" : "s"} match “${query}”.`}
+                    </p>
+                )}
+                {sets.map((s) => (
+                    <SetSection key={s.id} set={s} narrow={narrow} query={query} />
+                ))}
+                <footer style={{ borderTop: `1px solid ${C.line}`, padding: narrow ? "32px 0 56px" : "48px 0 88px" }}>
+                    <p style={{ margin: 0, maxWidth: 680, font: `400 15px/1.6 ${SANS}`, color: C.muted }}>
+                        All the paintings are free to download, print, frame, sell or share, in five sizes from a phone screen to a billboard. They are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license" style={{ color: C.text }}>CC0</a>). Nabil Rahman, as the artist and as the person whose likeness appears in them, is not responsible for how anyone uses them, and no use implies his endorsement.
+                    </p>
+                </footer>
+            </main>
+        </div>
+    )
+}
+
+addPropertyControls(IconographyGuide, {})
